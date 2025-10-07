@@ -31,7 +31,8 @@ import skosana.avianaapp1.Presentation.Settings.constants.SettingsPageConstants.
 @Composable
 fun SettingsAccSection(
     NavToNotificationSettings: () -> Unit ,
-    NavToPrivacySettings: () -> Unit
+    NavToPrivacySettings: () -> Unit ,
+    NavToAppLangSettings: () -> Unit
 ) {
     var accountIndex by remember { mutableStateOf(100) }
     LazyColumn(
@@ -69,6 +70,8 @@ fun SettingsAccSection(
         when(accountIndex){
             0 -> NavToNotificationSettings()
             1 -> NavToPrivacySettings()
+          //  2 -> NavToAppLangSettings()
+
 
             else -> Unit
         }

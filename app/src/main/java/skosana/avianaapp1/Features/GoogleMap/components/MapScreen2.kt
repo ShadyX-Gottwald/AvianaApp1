@@ -1,7 +1,6 @@
 package skosana.avianaapp1.Features.GoogleMap.components
 
 import android.annotation.SuppressLint
-import android.location.Location
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -33,20 +32,16 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.google.android.gms.location.FusedLocationProviderClient
-import com.google.android.gms.maps.model.CameraPosition
+import com.google.android.gms.maps.model.LatLng
 import com.google.maps.android.compose.CameraPositionState
-import com.google.maps.android.compose.rememberCameraPositionState
 import kotlinx.coroutines.CoroutineName
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
-import skosana.avianaapp1.Features.Core.remote.EbirdApiClient
-import skosana.avianaapp1.Features.Core.remote.GeocodeApiClient
 import skosana.avianaapp1.Features.GoogleMap.Constants.MapOptions
 import skosana.avianaapp1.Features.GoogleMap.Utils.LocationUtils
 import skosana.avianaapp1.Features.GoogleMap.componentsMaps.MapSimple
 import skosana.avianaapp1.Features.GoogleMap.componentsMaps.MapStreetView
 import skosana.avianaapp1.Presentation.Navigation.MapsViewModel
-import skosana.avianaapp1.Presentation.Navigation.SettingsViewModel
 import skosana.avianaapp1.R
 
 
@@ -57,36 +52,41 @@ fun MapScreen2(
 
 ) {
 
-    var currentLocation by remember { mutableStateOf(LocationUtils.getDefaultLocation()) }
+   var currentLocation by remember { mutableStateOf(LocationUtils.getDefaultLocation()) }
 
-    val cameraPositionState = rememberCameraPositionState()
+    /*val cameraPositionState = rememberCameraPositionState()
     cameraPositionState.position = CameraPosition.fromLatLngZoom(
-        LocationUtils.getPosition(currentLocation), 12f)
+        LocationUtils.getPosition(currentLocation), 12f)*/
 
     var result by remember { mutableStateOf("Empty")}
 
-    val geoLocation = GeocodeApiClient.GeocodeService
-    val Hotspots = EbirdApiClient.HotspotService
+
 
     LaunchedEffect(true) {
-        //mapsViewModel.NearbyHotspots()
+        mapsViewModel.NearbyHotspots()
        // mapsViewModel.GetPostFromApi()
        // mapsViewModel.GetAddressFromApi()
     }
 
 
     var requestLocationUpdate by remember { mutableStateOf(true)}
+    var location by remember { mutableStateOf(currentLocation)}
+    var mylocation by remember { mutableStateOf(LatLng(location.latitude , location.longitude))}
 
-    MyGoogleMap(
-        currentLocation,
-        cameraPositionState,
+
+
+
+   MapSimple(LatLng(location.latitude,location.longitude) ,mapsViewModel)
+   /*MyGoogleMap(
+        mylocation,
+
         onGpsIconClick = {
             requestLocationUpdate = true
         },mapsViewModel,
         result
-    )
+    )*/
 
-    if(requestLocationUpdate) {
+   if(requestLocationUpdate) {
         LocationPermissionAndSettingDialog (
             updateCurrentLocation = {
                 requestLocationUpdate = false
@@ -105,8 +105,8 @@ fun MapScreen2(
 @SuppressLint("UnrememberedMutableState")
 @Composable
 private fun MyGoogleMap(
-    currentLocation: Location,
-    cameraPositionState: CameraPositionState,
+    currentLocation: LatLng,
+    //cameraPositionState: CameraPositionState,
     onGpsIconClick: () -> Unit,
     mapsViewModel: MapsViewModel,
     result: String

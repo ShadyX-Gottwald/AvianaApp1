@@ -19,6 +19,8 @@ import skosana.avianaapp1.Features.Settings.LanguageSettings.LanguageSettingsImp
 import skosana.avianaapp1.Features.Settings.MeasurementUnitSettings.MeasurementUnitSettingsImpl
 import skosana.avianaapp1.Features.Settings.NotificationSettings.NotificationSettingImpl
 import skosana.avianaapp1.Features.Settings.SpeciesRegionSettings.BirdSpeciesRegionImpl
+import skosana.avianaapp1.Presentation.Settings.constants.AppLanguage
+import skosana.avianaapp1.Presentation.Settings.constants.AppStrings
 import skosana.avianaapp1.Utils.NetworkResponse
 
 class SettingsViewModel(
@@ -27,6 +29,11 @@ class SettingsViewModel(
     private val speciesRegionSettings: BirdSpeciesRegionImpl ,
     private val measureInKilometersSettings: MeasurementUnitSettingsImpl
 ): ViewModel() {
+
+    private val _currentLanguage = MutableStateFlow<AppLanguage>(AppLanguage.English)
+    val currentLanguage: StateFlow<AppLanguage> = _currentLanguage.asStateFlow()
+    private val _isDarkMode = MutableStateFlow(false)
+    val isDarkMode: StateFlow<Boolean> = _isDarkMode.asStateFlow()
 
     //Get Notification Settings of User
     val settings = notificationsUser.noti_settings_flow.map {  canNotify ->
@@ -79,6 +86,41 @@ class SettingsViewModel(
         viewModelScope.launch {
             measureInKilometersSettings.saveMeasurementUnitSettings(value)
         }
+    }
+
+    fun setLanguage(language: AppLanguage) {
+        _currentLanguage.value = language
+        // In real app, save to SharedPreferences/DataStore here
+    }
+
+    init {
+        loadSavedLanguage()
+    }
+
+    private fun loadSavedLanguage() {
+        viewModelScope.launch {
+            try {
+                val savedLanguage = languageSettings.getCurrentLanguage()
+                _currentLanguage.value = savedLanguage
+            } catch (e: Exception) {
+                // Default to English if there's an error
+                _currentLanguage.value = AppLanguage.English
+            } finally {
+               // _isLoading.value = false
+            }
+        }
+    }
+
+    fun setLanguage1(language: AppLanguage) {
+        viewModelScope.launch {
+            _currentLanguage.value = language
+            languageSettings.setLanguage(language)
+        }
+    }
+
+    // Helper function to get translated strings
+    fun getString(key: String): String {
+        return AppStrings.getString(key, _currentLanguage.value)
     }
 
 }

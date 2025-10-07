@@ -1,20 +1,17 @@
 package skosana.avianaapp1.Features.GoogleMap.componentsMaps
 
 import android.annotation.SuppressLint
-import android.location.Location
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Modifier
 import com.google.android.gms.maps.model.BitmapDescriptorFactory
-import com.google.android.gms.maps.model.CameraPosition
 import com.google.android.gms.maps.model.LatLng
 import com.google.maps.android.compose.GoogleMap
 import com.google.maps.android.compose.MapProperties
 import com.google.maps.android.compose.Marker
 import com.google.maps.android.compose.MarkerState
-import com.google.maps.android.compose.rememberCameraPositionState
 import kotlinx.coroutines.CoroutineName
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
@@ -24,19 +21,19 @@ import skosana.avianaapp1.Presentation.Navigation.MapsViewModel
 @SuppressLint("UnrememberedMutableState")
 @Composable
 fun MapSimple(
-    currentLocation: Location,
+    currentLocation: LatLng,
     mapsViewModel: MapsViewModel
 ) {
     val address = mapsViewModel.Address.collectAsState()
     LaunchedEffect(true){
         mapsViewModel.NearbyHotspots()
-        mapsViewModel.GetAddressFromApi()
+        //mapsViewModel.GetAddressFromApi()
 
     }
 
-    val cameraPositionState = rememberCameraPositionState {
-        position = CameraPosition.fromLatLngZoom( LocationUtils.getPosition(currentLocation), 10.5f)
-    }
+    /*val cameraPositionState = rememberCameraPositionState {
+        position = CameraPosition.fromLatLngZoom( LocationUtils.getPosition(, 10.5f)
+    }*/
 
     //Map Settings
     val mapUiSettings = mapsViewModel.mapUiSettings.collectAsState()
@@ -44,13 +41,14 @@ fun MapSimple(
     GoogleMap(
         modifier = Modifier.fillMaxSize(),
         properties = MapProperties(mapType = mapType.value,isMyLocationEnabled = true, isBuildingEnabled = true),
-        cameraPositionState = cameraPositionState,
+
         uiSettings = mapUiSettings.value,
 
         ) {
-        //Text(text = address)
+
         Marker(
-            state = MarkerState(position = LocationUtils.getPosition(currentLocation)),
+            //state = MarkerState(position = LocationUtils.getPosition(currentLocation)),
+            state = MarkerState(position = LocationUtils.getPosition(mapsViewModel.locationState)),
             title = address.value,
 
             )

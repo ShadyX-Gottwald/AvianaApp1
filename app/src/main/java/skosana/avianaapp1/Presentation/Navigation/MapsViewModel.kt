@@ -8,15 +8,12 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.google.android.gms.location.FusedLocationProviderClient
-import com.google.android.gms.location.Priority
 import com.google.android.gms.maps.model.LatLng
 import com.google.maps.android.compose.MapType
 import com.google.maps.android.compose.MapUiSettings
-import io.ktor.utils.io.tryCopyException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import skosana.avianaapp1.Domain.Models.Hotspots.BirdHotspot
 import skosana.avianaapp1.Domain.Models.NotableBirdSightings.NotableBirdSightings
@@ -24,13 +21,11 @@ import skosana.avianaapp1.Features.Core.remote.EbirdApiClient
 import skosana.avianaapp1.Features.Core.remote.GeocodeApiClient
 import skosana.avianaapp1.Features.Core.remote.HotspotAPIClient
 import skosana.avianaapp1.Features.Core.remote.constants.GeocodeRoutes
-import skosana.avianaapp1.Features.Core.remote.models.Post
 import skosana.avianaapp1.Features.GoogleMap.Constants.BottomSheetOptions
 import skosana.avianaapp1.Features.GoogleMap.GeoCoding.models.DTOs.GeocodeToAddressDTO
 import skosana.avianaapp1.Features.GoogleMap.Utils.LocationUtils
 import skosana.avianaapp1.Features.GoogleMap.models.MapLoadState
 import skosana.avianaapp1.Utils.NetworkResponse
-import skosana.avianaapp1.Utils.Resource
 
 
 private val TAG = "MapsVm"
@@ -108,7 +103,7 @@ class MapsViewModel(
 
        try {
            var currentLocation = MutableStateFlow(LocationUtils.getDefaultLocation())
-           var userAddress = MutableStateFlow(LocationUtils.getPosition(currentLocation.value))
+           var userAddress = MutableStateFlow(LocationUtils.getDefaultLocation())
            viewModelScope.launch(Dispatchers.IO) {
                val connect = GeocodeApiClient.GeocodeService
                Log.i(TAG, userAddress.value.latitude.toString())
@@ -146,7 +141,7 @@ class MapsViewModel(
         val connect = HotspotAPIClient.HotspotService
         // _hotspots.value = NetworkResponse.Loading
         var currentLocation = MutableStateFlow(LocationUtils.getDefaultLocation())
-        var userAddress = MutableStateFlow(LocationUtils.getPosition(currentLocation.value))
+        var userAddress = MutableStateFlow(LocationUtils.getDefaultLocation())
 
         viewModelScope.launch(Dispatchers.IO) {
             try {

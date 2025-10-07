@@ -25,7 +25,8 @@ import skosana.avianaapp1.Presentation.Settings.constants.SettingsBirdPrefConsta
 @Composable
 fun  SettingsBirdPrefSection(NavToBirdLangSettings: () -> Unit ,
                              NavToSpeciesRegion: () -> Unit ,
-                             NavToMeasureUnit: () -> Unit
+                             NavToMeasureUnit: () -> Unit ,
+                             NavToAppSettings: () -> Unit
 ) {
     var accountIndex by remember { mutableStateOf(100) }
 
@@ -79,6 +80,7 @@ fun  SettingsBirdPrefSection(NavToBirdLangSettings: () -> Unit ,
                 0 -> LaunchedEffect(true) {NavToBirdLangSettings()}
                 1 -> LaunchedEffect(true) {NavToSpeciesRegion()}
                 2 -> LaunchedEffect(true) {NavToMeasureUnit()}
+                3 -> LaunchedEffect(true) { NavToAppSettings()}
 
             }
 

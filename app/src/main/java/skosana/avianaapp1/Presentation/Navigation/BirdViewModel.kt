@@ -2,7 +2,6 @@ package skosana.avianaapp1.Presentation.Navigation
 
 import android.annotation.SuppressLint
 import android.util.Log
-import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.Dispatchers
@@ -32,6 +31,8 @@ class BirdViewModel: ViewModel() {
 
     private val _languageSettings: MutableStateFlow<String> = MutableStateFlow("")
     val LanguageSettings = _languageSettings.asStateFlow()
+
+
 
 
     //Get Bird Taxonomic Data With Birds
@@ -73,7 +74,7 @@ class BirdViewModel: ViewModel() {
         val connect = HotspotAPIClient.HotspotService
         // _hotspots.value = NetworkResponse.Loading
         var currentLocation = MutableStateFlow(LocationUtils.getDefaultLocation())
-        var userAddress = MutableStateFlow(LocationUtils.getPosition(currentLocation.value))
+        var userAddress = MutableStateFlow(LocationUtils.getDefaultLocation())
 
         viewModelScope.launch(Dispatchers.IO) {
             try {

@@ -23,7 +23,8 @@ fun SettingsFull(
     NavToBirdLangSettings: () -> Unit,
     NavToSpecieRegionSettings: () -> Unit ,
     NavToMeasureInSettings: () -> Unit ,
-    NavBackClick: () -> Unit
+    NavBackClick: () -> Unit ,
+    NavToAppLangSettings: () -> Unit
 ) {
 
     Scaffold {
@@ -42,11 +43,13 @@ fun SettingsFull(
                     fontSize = 25.sp,
                     fontWeight = FontWeight.W800  )
                 SettingsAccSection( NavToNotificationSettings = NavToSettingsNotifications ,
-                    NavToPrivacySettings =  NavToSettingsPrivacy )
+                    NavToPrivacySettings =  NavToSettingsPrivacy,NavToAppLangSettings =NavToAppLangSettings )
                 Text(text = "Birding Preferences", color = Color.Black , fontSize = 25.sp, fontWeight = FontWeight.W800 )
                 SettingsBirdPrefSection(NavToBirdLangSettings = NavToBirdLangSettings
                     , NavToSpeciesRegion = NavToSpecieRegionSettings ,
-                    NavToMeasureUnit = NavToMeasureInSettings
+                    NavToMeasureUnit = NavToMeasureInSettings ,
+                     NavToAppLangSettings
+
                 )
 
 

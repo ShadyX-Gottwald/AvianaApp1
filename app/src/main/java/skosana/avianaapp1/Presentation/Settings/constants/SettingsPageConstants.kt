@@ -4,6 +4,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.DirectionsWalk
 import androidx.compose.material.icons.filled.DirectionsWalk
 import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.Language
 import androidx.compose.material.icons.outlined.Language
 import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material.icons.outlined.Map
@@ -21,7 +22,12 @@ object SettingsPageConstants {
             "Privacy" ,
             icon = Icons.Outlined.Lock ,
             route = "settings_privacy_component"
-        )
+        ),
+        /*SettingsItem(
+            "App Language" ,
+            icon = Icons.Outlined.Lock ,
+            route = "settings_privacy_component"
+        )*/
     )
 }
 
@@ -41,6 +47,11 @@ object SettingsBirdPrefConstants {
             "Kilometer Unit" ,
             icon = Icons.AutoMirrored.Filled.DirectionsWalk,
             route = "settings_species_region_component"
-        )
+        ) ,
+       /* SettingsItem(
+            "Kilometer Unit" ,
+            icon = Icons.Outlined.Language,
+            route = "settings_species_region_component"
+        )*/
     )
 }

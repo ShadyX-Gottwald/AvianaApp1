@@ -16,6 +16,7 @@ import skosana.avianaapp1.Features.Settings.LanguageSettings.LanguageSettingsImp
 import skosana.avianaapp1.Features.Settings.MeasurementUnitSettings.MeasurementUnitSettingsImpl
 import skosana.avianaapp1.Features.Settings.NotificationSettings.NotificationSettingImpl
 import skosana.avianaapp1.Features.Settings.SpeciesRegionSettings.BirdSpeciesRegionImpl
+import skosana.avianaapp1.Presentation.Settings.ComponentsNavTo.AppLanguageSettings
 import skosana.avianaapp1.Presentation.Settings.ComponentsNavTo.NotificationSettingPage
 import skosana.avianaapp1.Presentation.Settings.ComponentsNavTo.PrivacySettingsPage
 import skosana.avianaapp1.Presentation.Settings.SettingsFull
@@ -75,6 +76,8 @@ fun SettingsNav(mainNavController: NavHostController,settingsViewModel: Settings
                     NavToMeasureInSettings = {
                         navController.navigate("setting_measureIn_page")
 
+                    }, NavToAppLangSettings = {
+                        navController.navigate("setting_Applang_page")
                     }
                 )
          //   }
@@ -96,6 +99,14 @@ fun SettingsNav(mainNavController: NavHostController,settingsViewModel: Settings
             BirdLangSettingsPage(context = context,
                 settingsViewModel = settingsViewModel ,
                 NavBackClick = { navController.popBackStack() }
+            )
+        }
+
+        composable(route = "setting_Applang_page") {
+            AppLanguageSettings( context = context ,
+                NavBackClick = {navController.popBackStack()},
+                settingsViewModel = settingsViewModel
+
             )
         }
 

@@ -32,7 +32,7 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-        <meta-data android:name="com.google.android.geo.API_KEY" android:value="AIzaSyCmH931pOSTtRz21gl_CwbtCL8ui_WojTI">
+        <meta-data android:name="com.google.android.geo.API_KEY" android:value="AIzaSyB420CDaxjgYQwZjnK9XfNFtXNPJWCD2yg">
 
         </meta-data>
     </application>

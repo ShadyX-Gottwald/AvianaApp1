@@ -63,22 +63,22 @@ class MainActivity : ComponentActivity() {
                 // Main App Navigation
                 val viewModel by lazy { MapsViewModel(fusedLocationProviderClient) }
                 val birdViewModel by lazy { BirdViewModel() }
-                MainNav(
+              /*  MainNav(
                     viewModel,
                     birdViewModel,
                     fusedLocationProviderClient
-                )
+                )*/
 
 
                 val context = LocalContext.current
 
                 //BottomSheetMyScreen()
                 //PartialBottomSheet()
-               // MainScreen()
+                //MainScreen()
                 //PartialBottomSheet()
                 //ApiTestResultScreen(viewModel,birdViewModel)
 
-              // HomePage(context = context ,viewModel,birdViewModel,fusedLocationProviderClient)
+               HomePage(context = context ,viewModel,birdViewModel,fusedLocationProviderClient)
 
             }
         }

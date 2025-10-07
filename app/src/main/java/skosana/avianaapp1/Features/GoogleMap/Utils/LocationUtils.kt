@@ -12,7 +12,7 @@ import com.google.android.gms.location.*
 import com.google.android.gms.maps.model.LatLng
 
 object LocationUtils {
-    val MyLocation = getPosition(getDefaultLocation())
+
     fun getDefaultLocation(): Location {
         val location = Location(LocationManager.GPS_PROVIDER)
         val sydney = LatLng(-33.865143, 151.209900)
@@ -22,7 +22,7 @@ object LocationUtils {
         return location
     }
 
-    fun getPosition(location: Location): LatLng {
+    fun getPosition(location: LatLng): LatLng {
         return LatLng(
             location.latitude,
             location.longitude
