@@ -10,7 +10,7 @@ import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.work.Worker
 import androidx.work.WorkerParameters
-import io.reactivex.rxjava3.core.Scheduler
+
 import skosana.avianaapp1.MainActivity
 
 class NotificationsWorker(
@@ -33,7 +33,7 @@ class NotificationsWorker(
         val SciName = inputData.getString(SciName)
 
         val body = "Hello,Reminder  $name($SciName). Please Save your Birds ."
-        val body2 = "New Notification"
+        "New Notification"
         val builder = NotificationCompat.Builder(applicationContext, NOTIFICATION_CHANNEL_ID)
             .setSmallIcon(androidx.core.R.drawable.notification_bg_low)
             .setContentTitle("Reminder.")

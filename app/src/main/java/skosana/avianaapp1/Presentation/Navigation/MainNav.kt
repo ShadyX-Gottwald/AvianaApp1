@@ -22,7 +22,7 @@ fun MainNav(
     val lrViewModel by lazy { LoginRegisterViewModel() }
     val context = LocalContext.current
 
-    val registerUser =  lrViewModel.RegisterUser.collectAsState()
+    lrViewModel.RegisterUser.collectAsState()
 
     NavHost(navController = navController, startDestination = "login_page") {
         composable(route = "login_page") {
@@ -41,7 +41,7 @@ fun MainNav(
                 navController.navigate("login_page")
                                                               } ,
                 RegisterButtonClick = {
-                    lrViewModel.registerToFirebase(lrViewModel.registerUser);
+                    lrViewModel.registerToFirebase(lrViewModel.registerUser)
 
                 }
 

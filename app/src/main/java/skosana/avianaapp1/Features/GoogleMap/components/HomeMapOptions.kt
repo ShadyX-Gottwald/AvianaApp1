@@ -52,7 +52,7 @@ import com.google.maps.android.compose.Marker
 import com.google.maps.android.compose.MarkerState
 import com.google.maps.android.compose.rememberCameraPositionState
 import com.google.maps.android.compose.streetview.StreetView
-import com.google.maps.android.ktx.MapsExperimentalFeature
+
 import skosana.avianaapp1.Features.GoogleMap.Utils.LocationUtils
 import skosana.avianaapp1.Features.GoogleMap.componentsMaps.MapSimple
 import skosana.avianaapp1.Presentation.Navigation.MapsViewModel

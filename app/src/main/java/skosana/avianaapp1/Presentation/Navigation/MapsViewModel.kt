@@ -102,17 +102,17 @@ class MapsViewModel(
    fun GetAddressFromApi() {
 
        try {
-           var currentLocation = MutableStateFlow(LocationUtils.getDefaultLocation())
+           MutableStateFlow(LocationUtils.getDefaultLocation())
            var userAddress = MutableStateFlow(LocationUtils.getDefaultLocation())
            viewModelScope.launch(Dispatchers.IO) {
                val connect = GeocodeApiClient.GeocodeService
                Log.i(TAG, userAddress.value.latitude.toString())
                Log.i(TAG, userAddress.value.longitude.toString())
                Log.i(TAG, userAddress.value.toString())
-               Log.i(TAG, "${userAddress.value.latitude},${userAddress.value.longitude.toString()}")
+               Log.i(TAG, "${userAddress.value.latitude},${userAddress.value.longitude}")
 
                val response = connect.GeocodeLatLongToAddress(
-                   "${userAddress.value.latitude},${userAddress.value.longitude.toString()}",
+                   "${userAddress.value.latitude},${userAddress.value.longitude}",
                    GeocodeRoutes.API_KEY
                )
 
@@ -140,7 +140,7 @@ class MapsViewModel(
     fun NearbyHotspots() {
         val connect = HotspotAPIClient.HotspotService
         // _hotspots.value = NetworkResponse.Loading
-        var currentLocation = MutableStateFlow(LocationUtils.getDefaultLocation())
+        MutableStateFlow(LocationUtils.getDefaultLocation())
         var userAddress = MutableStateFlow(LocationUtils.getDefaultLocation())
 
         viewModelScope.launch(Dispatchers.IO) {

@@ -22,9 +22,7 @@ import skosana.avianaapp1.ui.theme.WhiteishBg
 @Composable
 fun TextHeaderSection() {
 
-    Box(
-
-    ) {
+    Box {
 
         Column(
             modifier = Modifier

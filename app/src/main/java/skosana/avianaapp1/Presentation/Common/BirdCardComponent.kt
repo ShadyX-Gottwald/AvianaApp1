@@ -83,9 +83,9 @@ fun BirdCardComponent(
     onSaveClick: () -> Unit = {},
 
 ) {
-    val context = LocalContext.current.applicationContext.applicationContext
+    LocalContext.current.applicationContext.applicationContext
     //val context = LocalContext.current.applicationContext as Application
-    val dialogState = remember { mutableStateOf(false) }
+    remember { mutableStateOf(false) }
 
     ElevatedCard(
         modifier = Modifier
@@ -129,7 +129,7 @@ fun BirdCardComponent(
 
 @Composable
 fun BirdLocationRow(location: String) {
-    Row() {
+    Row {
         Icon(
             imageVector = Icons.Default.LocationOn,
             contentDescription = "Home Icon",
@@ -143,7 +143,7 @@ fun BirdLocationRow(location: String) {
 
 @Composable
 fun BirdDateRow(date: String, subtitleFontSize: TextUnit,) {
-    Row() {
+    Row {
         Icon(
             imageVector = Icons.Default.RemoveRedEye,
             contentDescription = "Home Icon",
@@ -157,7 +157,7 @@ fun BirdDateRow(date: String, subtitleFontSize: TextUnit,) {
 
 @Composable
 fun ViewButtonComponent(onViewButtonClick: () -> Unit ,subtitleText: String ,titleText: String ) {
-    val context = LocalContext.current.applicationContext as Application
+    LocalContext.current.applicationContext as Application
     val dialogState = remember { mutableStateOf(false) }
     Row(modifier = Modifier.padding(15.dp) ,
         Arrangement.End) {
@@ -190,12 +190,10 @@ fun ViewButtonComponent(onViewButtonClick: () -> Unit ,subtitleText: String ,tit
 @Composable
 fun SaveButtonComponent(onViewButtonClick: () -> Unit ,subtitleText: String ,titleText: String ) {
   //  val context = LocalContext.current.applicationContext as Application
-    val dialogState = remember { mutableStateOf(false) }
-    val context = LocalContext.current
-    val coroutineScope = rememberCoroutineScope()
-    val snackbarHostState = remember { SnackbarHostState() }
-    var showSaveDialog by remember { mutableStateOf(false) }
-    var pendingSaveState by remember { mutableStateOf(false) }
+    remember { mutableStateOf(false) }
+    LocalContext.current
+    rememberCoroutineScope()
+    remember { SnackbarHostState() }
 
     LaunchedEffect(true) {
 
@@ -245,8 +243,6 @@ fun SaveBirdDialog(
 
     val context = LocalContext.current.applicationContext as Application
 
-
-    val viewModel by lazy { NotificationViewModel(context) }
 
     Dialog(
         onDismissRequest = onDismiss,

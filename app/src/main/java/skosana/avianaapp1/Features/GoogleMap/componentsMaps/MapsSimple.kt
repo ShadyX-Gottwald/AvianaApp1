@@ -62,7 +62,7 @@ fun ShowNearbyHotspots(viewModel: MapsViewModel) {
     val Name = CoroutineName("HotSpot")
     val Scope = CoroutineScope(Name)
    val nearby_hotspots = viewModel.HotspotsSimple.collectAsState()
-    var slectedHotspot = viewModel.selectedHotspot.collectAsState()
+    viewModel.selectedHotspot.collectAsState()
 
     nearby_hotspots.value.forEach { hotspot ->
         Marker(

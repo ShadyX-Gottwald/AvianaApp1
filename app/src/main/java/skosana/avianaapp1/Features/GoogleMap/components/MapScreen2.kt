@@ -58,8 +58,6 @@ fun MapScreen2(
     cameraPositionState.position = CameraPosition.fromLatLngZoom(
         LocationUtils.getPosition(currentLocation), 12f)*/
 
-    var result by remember { mutableStateOf("Empty")}
-
 
 
     LaunchedEffect(true) {
@@ -71,12 +69,11 @@ fun MapScreen2(
 
     var requestLocationUpdate by remember { mutableStateOf(true)}
     var location by remember { mutableStateOf(currentLocation)}
-    var mylocation by remember { mutableStateOf(LatLng(location.latitude , location.longitude))}
 
 
 
 
-   MapSimple(LatLng(location.latitude,location.longitude) ,mapsViewModel)
+    MapSimple(LatLng(location.latitude,location.longitude) ,mapsViewModel)
    /*MyGoogleMap(
         mylocation,
 
@@ -118,8 +115,6 @@ private fun MyGoogleMap(
      val Name = CoroutineName("Test")
      val Scope = CoroutineScope(Name)
 
-
-    var address by remember { mutableStateOf("") }
 
     Scaffold(
         floatingActionButton = {

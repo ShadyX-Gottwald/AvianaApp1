@@ -49,7 +49,7 @@ fun BirdingDistanceMeasureIn(
     //init settings obj to observe
     val settings by settingsViewModel.measureInKilometers.collectAsState(initial = true)
     var isToggled by remember { mutableStateOf(settings) }
-    val localContext = LocalContext.current
+    LocalContext.current
     Scaffold (
 
         topBar = { SettingsTopBar {

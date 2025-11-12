@@ -10,9 +10,11 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import skosana.avianaapp1.Domain.Models.BirdWithTaxonomy.TaxonomicBird
 import skosana.avianaapp1.Domain.Models.NotableBirdSightings.NotableBirdSightings
+import skosana.avianaapp1.Domain.Services.FirebaseBirdService
 import skosana.avianaapp1.Features.Core.remote.EbirdApiClient
 import skosana.avianaapp1.Features.Core.remote.HotspotAPIClient
 import skosana.avianaapp1.Features.GoogleMap.Utils.LocationUtils
+import skosana.avianaapp1.Presentation.Common.ToastMsg
 
 private val TAG = "BirdsVM"
 class BirdViewModel: ViewModel() {
@@ -27,10 +29,33 @@ class BirdViewModel: ViewModel() {
     private val _birdPhotoUrls: MutableStateFlow<Map<String, String>> = MutableStateFlow(emptyMap())
     val BirdPhotoUrls = _birdPhotoUrls.asStateFlow()
 
+
     //Get Language Settings
 
     private val _languageSettings: MutableStateFlow<String> = MutableStateFlow("")
     val LanguageSettings = _languageSettings.asStateFlow()
+
+    //Backup Save
+    private val _notableBirdSightingsBackup: MutableStateFlow<List<NotableBirdSightings>> = MutableStateFlow(emptyList())
+    val NotableBirdSightingsBackup = _notableBirdSightingsBackup.asStateFlow()
+
+
+    val birdService = FirebaseBirdService()
+
+    fun saveBirdToFireBase (bird: NotableBirdSightings) {
+        try{
+            viewModelScope.launch(Dispatchers.IO) {
+                birdService.saveBirdSighting(bird)
+
+            }
+
+        }catch(e: Exception){
+
+
+        }
+
+    }
+
 
 
 
@@ -73,7 +98,7 @@ class BirdViewModel: ViewModel() {
     fun NotableBirdSightingsByRegion(subNationalCode: String, countyCode: String,appLocale: String) {
         val connect = HotspotAPIClient.HotspotService
         // _hotspots.value = NetworkResponse.Loading
-        var currentLocation = MutableStateFlow(LocationUtils.getDefaultLocation())
+        MutableStateFlow(LocationUtils.getDefaultLocation())
         var userAddress = MutableStateFlow(LocationUtils.getDefaultLocation())
 
         viewModelScope.launch(Dispatchers.IO) {

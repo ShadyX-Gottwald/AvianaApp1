@@ -66,11 +66,13 @@ import androidx.compose.ui.unit.sp
 import androidx.core.app.ActivityCompat
 import androidx.core.content.PermissionChecker
 import androidx.core.content.PermissionChecker.checkSelfPermission
+import androidx.lifecycle.viewModelScope
 import coil.compose.rememberAsyncImagePainter
 import kotlinx.coroutines.CoroutineName
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import skosana.avianaapp1.Domain.Models.NotableBirdSightings.NotableBirdSightings
 import skosana.avianaapp1.Features.Notifications.NotificationService
 import skosana.avianaapp1.Presentation.Common.BirdCardComponent
 import skosana.avianaapp1.Presentation.Common.NotificationDialog
@@ -86,7 +88,7 @@ import skosana.avianaapp1.ui.theme.TextBrown
 import skosana.avianaapp1.ui.theme.WhiteNew
 import skosana.avianaapp1.ui.theme.WhiteishBg
 
-@RequiresApi(Build.VERSION_CODES.TIRAMISU)
+@RequiresApi(Build.VERSION_CODES.R)
 @Composable
 fun DiscoverTabComponent(
     mapsViewModel: MapsViewModel,
@@ -100,6 +102,10 @@ fun DiscoverTabComponent(
     var languageSettings by remember { mutableStateOf("English")}
 
     val notificationService = NotificationService(LocalContext.current.applicationContext)
+
+    LaunchedEffect(true) {
+        birdViewModel.NotableBirdSightings
+    }
 
     LaunchedEffect(true) {
         Scope.launch(Dispatchers.IO) {
@@ -118,11 +124,10 @@ fun DiscoverTabComponent(
 
         }
 
+
+
     }
-    Scaffold (
-
-
-    ) {
+    Scaffold {
 
         Column(
             modifier = Modifier
@@ -132,8 +137,7 @@ fun DiscoverTabComponent(
 
         ) {
             Spacer(modifier = Modifier.padding(it))
-            Column(
-            ) {
+            Column {
                 ShowDefaultBirdsDiscover(viewModel = mapsViewModel, birdViewModel = birdViewModel,notificationService)
 
             }
@@ -142,7 +146,7 @@ fun DiscoverTabComponent(
 
 }
 
-@RequiresApi(Build.VERSION_CODES.TIRAMISU)
+@RequiresApi(Build.VERSION_CODES.R)
 @Composable
  fun ShowDefaultBirdsDiscover(
     viewModel: MapsViewModel,
@@ -150,10 +154,11 @@ fun DiscoverTabComponent(
     notificationService: NotificationService
 ) {
     val birds = birdViewModel.BirdsDefault.collectAsState()
-    val photourls = birdViewModel.BirdPhotoUrls.collectAsState()
+    birdViewModel.BirdPhotoUrls.collectAsState()
     val context = LocalContext.current
 
-    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
         getNotificationPermissions(context)
     }
     LaunchedEffect(true) {
@@ -164,7 +169,7 @@ fun DiscoverTabComponent(
         verticalArrangement = Arrangement.spacedBy(10.dp),
         modifier = Modifier.padding(vertical = 6.dp)
     ) {
-        val responseRoute = mutableStateOf("")
+        mutableStateOf("")
         //val context = LocalContext.current.applicationContext.applicationContext
         //val context = LocalContext.current.applicationContext as Application
         //val dialogState by remember { mutableStateOf(false) }
@@ -186,15 +191,22 @@ fun DiscoverTabComponent(
 
                 )*/
                 BirdCardComponent2(onNotificationClick = {
-                    dialogState.value = true
+                   // dialogState.value = true
                     showNotification(notificationService = notificationService)
 
                 }, onSaveClick = {
-                    dialogState2.value = true
-                    notificationService.showNotification()
-                                 } , title = it.comName , subtitle = it.sciName) {
+                    birdViewModel.viewModelScope.launch {
+                        birdViewModel.birdService.saveBirdSighting(
+                            NotableBirdSightings(
+                                comName = it.comName,
+                                sciName = it.sciName ,
+                                speciesCode = it.speciesCode ,
 
-                }
+
+                            )
+                        )
+                    }
+                })
                 if (dialogState.value) {
                     /*SaveBirdDialog(
                         name = it.comName,
@@ -218,18 +230,18 @@ fun DiscoverTabComponent(
 }
 
 private fun showNotification( notificationService: NotificationService) {
-if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
     //notificationService.showNotification()
 }
 }
 
 private fun showNotificationToSave( notificationService: NotificationService) {
-    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
         notificationService.showNotification()
     }
 }
 
-@RequiresApi(Build.VERSION_CODES.TIRAMISU)
+@RequiresApi(Build.VERSION_CODES.R)
 private fun getNotificationPermissions(context: Context) {
     try {
         // Check if the app already has the permissions.

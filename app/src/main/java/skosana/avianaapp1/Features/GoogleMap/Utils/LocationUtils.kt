@@ -15,7 +15,7 @@ object LocationUtils {
 
     fun getDefaultLocation(): Location {
         val location = Location(LocationManager.GPS_PROVIDER)
-        val sydney = LatLng(-33.865143, 151.209900)
+        LatLng(-33.865143, 151.209900)
         val motherwell = LatLng(-33.818862, 25.60002)
         location.latitude = motherwell.latitude
        location.longitude = motherwell.longitude

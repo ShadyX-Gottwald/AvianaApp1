@@ -22,7 +22,7 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SegmentedButtonDefaults.Icon
+
 import androidx.compose.material3.Shapes
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -45,6 +45,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+
 import kotlinx.coroutines.CoroutineName
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -64,7 +65,7 @@ import skosana.avianaapp1.ui.theme.WhiteishBg
 import skosana.avianaapp1.ui.theme.Brown
 import skosana.avianaapp1.ui.theme.Peach
 
-@OptIn(ExperimentalMaterial3Api::class)
+
 @Composable
 fun LoginPage(
     vIewModel: LoginRegisterViewModel,
@@ -76,7 +77,7 @@ fun LoginPage(
     val context = LocalContext.current
     val Scope_Name = CoroutineName("Login-RegisterScope")
     val Scope = CoroutineScope(Scope_Name)
-    val Coroutine_Scope = rememberCoroutineScope()
+    rememberCoroutineScope()
 
     Scaffold(
         modifier = Modifier

@@ -43,8 +43,8 @@ fun HomeBottomNav(
     //val navController = rememberNavController()
 
     val navBackStackEntry by navController.currentBackStackEntryAsState()
-    val currentRoute = navBackStackEntry?.destination?.route
-    val context = LocalContext.current
+    navBackStackEntry?.destination?.route
+    LocalContext.current
 
     var selectedItemIndex by remember {
         mutableStateOf(0)

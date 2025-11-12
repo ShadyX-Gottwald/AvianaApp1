@@ -2,20 +2,7 @@ package skosana.avianaapp1.Features.Core.remote
 
 import io.ktor.client.HttpClient
 
-import io.ktor.client.features.DefaultRequest
-import io.ktor.client.features.HttpTimeout
 
-import io.ktor.client.features.logging.LogLevel
-import io.ktor.client.features.logging.Logging
-import io.ktor.client.request.accept
-import io.ktor.client.request.header
-//import io.ktor.client.plugins.contentnegotiation.ContentNegotiation
-import io.ktor.http.ContentType
-import io.ktor.http.ContentType.Application.Json
-import io.ktor.http.HttpHeaders
-import kotlinx.serialization.ExperimentalSerializationApi
-import kotlinx.serialization.json.Json
-import okhttp3.OkHttpClient
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 import skosana.avianaapp1.Features.Core.remote.constants.EbirdRoutes

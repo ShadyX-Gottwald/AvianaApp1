@@ -73,7 +73,7 @@ fun RegisterFieldsFullSection(
     Scope: CoroutineScope ,
     RegisterButtonClick: suspend(RegisterUserDTO) -> Unit
 ) {
-    val _auth: FirebaseAuth = FirebaseAuth.getInstance()
+    FirebaseAuth.getInstance()
     var userNameText by remember {
         mutableStateOf("")
     }
@@ -88,10 +88,6 @@ fun RegisterFieldsFullSection(
 
     var retypePasswordText by remember {
         mutableStateOf("")
-    }
-
-    var acceptConditionsBool by remember {
-        mutableStateOf(false)
     }
 
     Column(

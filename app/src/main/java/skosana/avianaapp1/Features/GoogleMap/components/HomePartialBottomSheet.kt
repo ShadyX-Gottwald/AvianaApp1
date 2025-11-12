@@ -34,7 +34,6 @@ fun HomePartialBottomSheet(
      val Name = CoroutineName("Test")
     val Scope = CoroutineScope(Name)
 
-    var showBottomSheet by remember { mutableStateOf(false) }
     val showBottomSheet2  =  viewModel.showBottomSheet.collectAsState()
     val sheetState = rememberModalBottomSheetState(
         skipPartiallyExpanded = false,

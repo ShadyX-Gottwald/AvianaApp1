@@ -69,7 +69,7 @@ fun  MapViewComponent(
     var viewlocation = mapsViewModel.mapState.collectAsState()
 
 
-    var location  = remember {
+    remember {
         MutableStateFlow(LatLng(0.1 ,0.1))
     }
 

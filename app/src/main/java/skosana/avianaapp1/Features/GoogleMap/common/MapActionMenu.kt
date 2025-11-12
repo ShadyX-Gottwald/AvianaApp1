@@ -33,7 +33,7 @@ fun MapActionMenu(
 ) {
 
     val Name = CoroutineName("Get User Location Address")
-    val Scope  = CoroutineScope(Name)
+    CoroutineScope(Name)
 
     val context = LocalContext.current
     val coffeeDrinks = arrayOf("Americano", "Cappuccino", "Espresso", "Latte", "Mocha")

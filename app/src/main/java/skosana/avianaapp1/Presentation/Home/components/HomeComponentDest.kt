@@ -66,10 +66,10 @@ fun  HomeComponentDest(
 
     ) {
 
-    val context = LocalContext.current
-    val settings = settingsViewModel.settings.collectAsState(initial = false)
-    val settingsLang = settingsViewModel.birdingLanguage.collectAsState(initial = "")
-    val settingsRegion = settingsViewModel.speciesRegion.collectAsState(initial = "")
+    LocalContext.current
+    settingsViewModel.settings.collectAsState(initial = false)
+    settingsViewModel.birdingLanguage.collectAsState(initial = "")
+    settingsViewModel.speciesRegion.collectAsState(initial = "")
 
 
     Column(
@@ -106,7 +106,7 @@ fun LocationScreen(
     fusedLocationProviderClient: FusedLocationProviderClient,
     settingsViewModel: SettingsViewModel) {
 
-    val _makerList: MutableList<LatLng> =   mutableListOf<LatLng>(
+    mutableListOf<LatLng>(
         LatLng(32.33 , -102.877),
         LatLng(32.00 , -102.66)
     )
@@ -141,7 +141,6 @@ private  fun ShowLoadedMap(
     CameraPositionState: CameraPositionState,
     context: Context
 ) {
-     var isMapLoaded by remember { mutableStateOf(false) }
     AnimatedContent(
         viewModel.mapState, label = "Get User Location"
 
@@ -149,15 +148,13 @@ private  fun ShowLoadedMap(
 
 
         //Map Settings
-        val initialZoom = 6f
         val finalZoom = 15f
         val l =  viewModel.mapState.collectAsState()
-        val cameraPositionState = rememberCameraPositionState {
+        rememberCameraPositionState {
             position = CameraPosition.fromLatLngZoom(l.value!!, 5f)
         }
         val mapUiSettings by remember { mutableStateOf(MapUiSettings()) }
         val mapProperties by remember { mutableStateOf(MapProperties(isMyLocationEnabled = true)) }
-        val mapState by remember { mutableStateOf(viewModel.mapLoadState) }
         val MapState = viewModel.mapLoadState.collectAsState()
 
         //User Location

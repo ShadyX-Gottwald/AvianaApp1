@@ -28,7 +28,7 @@ import skosana.avianaapp1.Presentation.Settings.componentsNavToBirdPref.BirdingD
 @Composable
 fun SettingsNav(mainNavController: NavHostController,settingsViewModel: SettingsViewModel) {
     val Name = CoroutineName("SettingsNav")
-    val Scope = CoroutineScope(Dispatchers.IO + Name)
+    CoroutineScope(Dispatchers.IO + Name)
     val navController = rememberNavController()
     val context = LocalContext.current
     val notificationsSettings = NotificationSettingImpl(context)

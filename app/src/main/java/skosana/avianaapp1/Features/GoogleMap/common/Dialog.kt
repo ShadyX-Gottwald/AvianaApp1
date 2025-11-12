@@ -29,7 +29,7 @@ import java.util.concurrent.TimeUnit
 fun ReminderDialog(name: String, onDismiss: () -> Unit) {
 
 
-    val schedules = listOf(
+    listOf(
         "5 seconds" to 5000L,
         "8 minutes" to 8 * 60 * 1000L,
         "1 day" to 24 * 60 * 60 * 1000L,

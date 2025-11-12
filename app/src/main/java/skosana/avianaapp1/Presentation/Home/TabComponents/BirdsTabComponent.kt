@@ -46,6 +46,8 @@ fun BirdsTabComponent(
                     birdViewModel.NotableBirdSightingsByRegion(
                         mapsViewModel.subRegionCode.value,mapsViewModel.countyCode.value , queryLang
                     )
+
+
                 }
 
             }
@@ -53,8 +55,9 @@ fun BirdsTabComponent(
         }
 
     }
-    val birds = birdViewModel.BirdsDefault.collectAsState()
+    birdViewModel.BirdsDefault.collectAsState()
     val sightings = birdViewModel.NotableBirdSightings.collectAsState()
+    birdViewModel.NotableBirdSightingsBackup.collectAsState()
     LazyColumn(
         verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {

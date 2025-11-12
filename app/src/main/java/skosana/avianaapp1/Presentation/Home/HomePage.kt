@@ -30,11 +30,11 @@ fun HomePage(
 ) {
 
 
-    val notificationService = NotificationService(LocalContext.current.applicationContext)
+    NotificationService(LocalContext.current.applicationContext)
 
 
     val nav = rememberNavController()
-    val context = LocalContext.current
+    LocalContext.current
     val navBackStackEntry by nav.currentBackStackEntryAsState()
     val currentRoute = navBackStackEntry?.destination?.route
 

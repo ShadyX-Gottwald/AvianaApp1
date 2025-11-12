@@ -34,7 +34,7 @@ class GeocodeApiTests {
        // val IGeocodeApi = EbirdApiClient.PostService
 
         Scope.launch(Dispatchers.IO) {
-            val connect = GeocodeApiClient.GeocodeService
+            GeocodeApiClient.GeocodeService
           //  val response = connect.GeocodeLatLongToAddress(40.714224,-73.961452,GeocodeRoutes.API_KEY)
         //    val address = response.body()?.GeocodeToAddressDTO()
             assertEquals(address , "277 Bedford Ave, Brooklyn, NY 11211, USA")

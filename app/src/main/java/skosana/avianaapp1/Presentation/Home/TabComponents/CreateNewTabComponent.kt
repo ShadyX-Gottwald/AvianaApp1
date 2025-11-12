@@ -56,7 +56,7 @@ import skosana.avianaapp1.ui.theme.WhiteNew
 fun  CreateNewTabComponent(
 
 ) {
-    val _auth: FirebaseAuth = FirebaseAuth.getInstance()
+    FirebaseAuth.getInstance()
     Column(
         modifier = Modifier
             .fillMaxSize()

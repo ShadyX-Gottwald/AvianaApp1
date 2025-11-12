@@ -25,7 +25,6 @@ fun HomeBottomNavDest(
 
     //Set up Controller , ViewModel and Context
    // val navController = rememberNavController()
-    val homeViewModel by lazy {HomeViewModel() }
     //val mapsViewModel by lazy {MapsViewModel(fusedLocationProviderClient)}
     val context = LocalContext.current
     val notifications: NotificationSettingImpl = NotificationSettingImpl(context)

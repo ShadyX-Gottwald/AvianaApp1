@@ -61,16 +61,16 @@ class MainActivity : ComponentActivity() {
             fusedLocationProviderClient = LocationServices.getFusedLocationProviderClient(this@MainActivity)
             AvianaApp1Theme {
                 // Main App Navigation
-                val viewModel by lazy { MapsViewModel(fusedLocationProviderClient) }
-                val birdViewModel by lazy { BirdViewModel() }
-              /*  MainNav(
+                /*  MainNav(
                     viewModel,
                     birdViewModel,
                     fusedLocationProviderClient
                 )*/
 
+                Text("Hello World")
 
-                val context = LocalContext.current
+
+                LocalContext.current
 
                 //BottomSheetMyScreen()
                 //PartialBottomSheet()
@@ -78,7 +78,7 @@ class MainActivity : ComponentActivity() {
                 //PartialBottomSheet()
                 //ApiTestResultScreen(viewModel,birdViewModel)
 
-               HomePage(context = context ,viewModel,birdViewModel,fusedLocationProviderClient)
+               //HomePage(context = context ,viewModel,birdViewModel,fusedLocationProviderClient)
 
             }
         }
@@ -110,13 +110,10 @@ fun ApiTestResultScreen(mapViewModel: MapsViewModel, birdViewModel: BirdViewMode
 
     }
   //  val postResult = mapViewModel.Post.collectAsState()
-    val hotspots = mapViewModel.HotspotsSimple.collectAsState()
-    val birds = birdViewModel.BirdsDefault.collectAsState()
-    val sightings = birdViewModel.NotableBirdSightings.collectAsState()
-    Scaffold (
-
-
-    ) {
+    mapViewModel.HotspotsSimple.collectAsState()
+    birdViewModel.BirdsDefault.collectAsState()
+    birdViewModel.NotableBirdSightings.collectAsState()
+    Scaffold {
 
         Column(
             modifier = Modifier
@@ -126,9 +123,7 @@ fun ApiTestResultScreen(mapViewModel: MapsViewModel, birdViewModel: BirdViewMode
 
         ) {
             Spacer(modifier = Modifier.padding(it))
-            Column(
-               // horizontalArrangement = Arrangement.Absolute.SpaceBetween
-            ) {
+            Column {
 //                Text(
 //                    text = "Notification Settings",
 //                    color = Color.Black,
@@ -211,7 +206,7 @@ fun ShowBirdWithImage(
         verticalArrangement = Arrangement.spacedBy(10.dp),
         modifier = Modifier.padding(vertical = 6.dp)
     ) {
-        val responseRoute = mutableStateOf("")
+        mutableStateOf("")
 
 
         birds.value.take(50).forEachIndexed { index, it ->

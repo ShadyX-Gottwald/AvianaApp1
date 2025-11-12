@@ -1,7 +1,7 @@
 package skosana.avianaapp1.Presentation.Settings.constants
 
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.DirectionsWalk
+
 import androidx.compose.material.icons.filled.DirectionsWalk
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Language
@@ -45,7 +45,7 @@ object SettingsBirdPrefConstants {
         ),
         SettingsItem(
             "Kilometer Unit" ,
-            icon = Icons.AutoMirrored.Filled.DirectionsWalk,
+            icon = Icons.Default.DirectionsWalk,
             route = "settings_species_region_component"
         ) ,
        /* SettingsItem(

@@ -7,10 +7,7 @@ class RegisterValidations {
     companion object {
 
         fun ValidDetails(user: RegisterUserDTO):Boolean {
-            if(user.Email.contains("@") ) {
-                return true;
-            }
-            return false
+            return user.Email.contains("@")
         }
     }
 }

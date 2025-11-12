@@ -11,7 +11,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.ChevronRight
 import androidx.compose.material3.Divider
-import androidx.compose.material3.HorizontalDivider
+
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.Text
@@ -53,7 +53,7 @@ fun SettingsAccSection(
 
                 },
                     headlineContent = {
-                    Text(text = SettingsPageConstants.SettingAccItems[item].label , fontSize = 16.sp)
+                    Text(text = SettingAccItems[item].label , fontSize = 16.sp)
 
                 }, leadingContent = {
                     Icon(imageVector = SettingAccItems[item].icon, contentDescription = "Item" )
@@ -64,7 +64,7 @@ fun SettingsAccSection(
 
 
             }
-            HorizontalDivider()
+            Divider()
 
         }
         when(accountIndex){

@@ -6,6 +6,7 @@ import android.content.Context
 import android.content.Intent
 import androidx.core.app.NotificationCompat
 import skosana.avianaapp1.MainActivity
+import skosana.avianaapp1.Presentation.Common.ToastMsg
 import skosana.avianaapp1.R
 
 
@@ -40,17 +41,20 @@ class NotificationService(
         0,
         replyIntent,
         PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
-    )
+    ).apply {  }
 
     val deleteIntent = Intent(context, MainActivity::class.java).apply {
         action = DELETE_ACTION
+
     }
     val deletePendingIntent = PendingIntent.getBroadcast(
         context,
         1,
         deleteIntent,
         PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
-    )
+    ).apply{
+        //ToastMsg(context,"Deleting Dismiss").show()
+    }
 
     val likeIntent = Intent(context, MainActivity::class.java).apply {
         action = LIKE_ACTION
@@ -75,6 +79,9 @@ class NotificationService(
                     "Like",
                     likePendingIntent
                 ).build()
+                    .apply {
+                        ToastMsg(context,"Like").show()
+                    }
             )
             .addAction(
                 NotificationCompat.Action.Builder(

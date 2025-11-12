@@ -13,7 +13,7 @@ class HotspotTests {
     private val Scope = CoroutineScope(Name)
     @Test
     fun ConnectToApi() {
-        val connect = EbirdApiClient.HotspotService
+        EbirdApiClient.HotspotService
 
         Scope.launch(Dispatchers.IO) {
            // val response = connect.getHotspotLocations(40.714224,-73.961452)
@@ -24,7 +24,7 @@ class HotspotTests {
 
     @Test
     fun GetHotspotsFromApi() {
-        val connect = EbirdApiClient.HotspotService
+        EbirdApiClient.HotspotService
 
         Scope.launch(Dispatchers.IO) {
 //            val response = connect.getHotspotLocations(40.714224,-73.961452)

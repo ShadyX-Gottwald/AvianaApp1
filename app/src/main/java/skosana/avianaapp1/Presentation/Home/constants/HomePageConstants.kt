@@ -1,11 +1,12 @@
 package skosana.avianaapp1.Presentation.Home.constants
 
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.StarHalf
+
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.SpatialAudio
+import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.rounded.Settings
 import skosana.avianaapp1.Presentation.Home.Models.BottomNavItem
 
@@ -20,7 +21,7 @@ object HomePageConstants {
         ),
         BottomNavItem(
             label = "Birds",
-            icon = Icons.AutoMirrored.Default.StarHalf,
+            icon = Icons.Default.Star,
             route = "birds_component"
         ),
         BottomNavItem(
